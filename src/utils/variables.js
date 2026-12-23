@@ -1,11 +1,11 @@
 import readline from 'node:readline'
 
 /**
- * Extract all variables from a prompt string, including their metadata.
- * Supports both {{variable}} and {{variable description="Description"}} syntax.
+ * Extract all variables from a prompt string, including their metadata. Supports both {{variable}} and {{variable
+ * description="Description"}} syntax.
  *
  * @param {string} prompt - The prompt with variables
- * @returns {Array<{name: string, description: string|null}>} Array of variable metadata
+ * @returns {{ name: string; description: string | null }[]} Array of variable metadata
  */
 export const extractVariables = (prompt) => {
   // Match {{variable}} or {{variable description="..."}} or {{variable description='...'}}
@@ -19,13 +19,13 @@ export const extractVariables = (prompt) => {
     const description = match[2] || null
 
     // Only add each variable once (first occurrence)
-    if (!seen.has(variableName)) {
-      seen.add(variableName)
-      variables.push({
-        name: variableName,
-        description,
-      })
-    }
+    if (seen.has(variableName)) continue
+
+    seen.add(variableName)
+    variables.push({
+      name: variableName,
+      description,
+    })
   }
 
   return variables
@@ -36,7 +36,7 @@ export const extractVariables = (prompt) => {
  *
  * @param {string} prompt - The prompt with variables
  * @param {object} variables - Object with variable names as keys
- * @returns {Array<{name: string, description: string|null}>} Array of undefined variable metadata
+ * @returns {{ name: string; description: string | null }[]} Array of undefined variable metadata
  */
 export const findUndefinedVariables = (prompt, variables = {}) => {
   const allVariables = extractVariables(prompt)
@@ -47,7 +47,7 @@ export const findUndefinedVariables = (prompt, variables = {}) => {
  * Prompt user for a variable value interactively.
  *
  * @param {string} variableName - Name of the variable
- * @param {string|null} description - Optional description for the variable
+ * @param {string | null} description - Optional description for the variable
  * @returns {Promise<string>} The value entered by the user
  */
 export const promptForVariable = (variableName, description = null) => {
@@ -67,8 +67,7 @@ export const promptForVariable = (variableName, description = null) => {
 }
 
 /**
- * Replace variables in a prompt string.
- * Handles both {{variable}} and {{variable description="Description"}} syntax.
+ * Replace variables in a prompt string. Handles both {{variable}} and {{variable description="Description"}} syntax.
  *
  * @param {string} prompt - The prompt with variables
  * @param {object} variables - Object with variable names as keys and replacement values as values
